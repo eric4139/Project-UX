@@ -1,14 +1,89 @@
+/****** RESET ******/
 *{
     margin: 0;
     padding: 0;
 }
 
-body {
-    background-color: #FFE5E5 ;
+/****** STYLES ******/
+:root{
+    --white: #FFFFFF;
+    --red_100: #FFF9F7;
+    --red_200: #FFF4F3; 
+    --red_300: #F9F0EE;
+    --red_400: #FBE8E8;
+    --red_500: #E5CFD0;
+    --red_800: #B42335;
+    --red_900: #801C2B;
+
+    --space-1: .5em;
+    --space-2: .8em;
+    --space-3: 1em;
+    --space-4: 1.2em;
+    --space-6: 2em;
+
+    --space-10: 4em;
 }
 
+/*****  TEXTS   ******/
+body{
+    font-family: 'Inter';
+    color: var(--red_900);
+}
+h1{
+    font-weight: 800;
+    font-size: 2rem;
+}
+h2{
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+h3{
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+h4{
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+h5{
+    font-weight: 600;
+    font-size: 1.8rem;
+}
+p{
+    font-weight: 400;
+    font-size: 1rem;
+}
 
+.centered{
+    text-align: center;
+}
+/***** UTILITIES *****/
+.flex{display: flex;}
+.row{flex-direction: row;}
+.column{flex-direction: column;}
+.justify-start{justify-content: flex-start;}
+.justify-center{justify-content: center;}
+.justify-end{justify-content: flex-end;}
+.justify-between{justify-content: space-between;}
+.justify-around{justify-content: space-around;}
+.align-start{align-items: flex-start;}
+.align-end{align-items: flex-end;}
+.align-center{align-items: center;}
 
+.m-1{margin:var(--space-1)};
+.m-2{margin:var(--space-3)};
+.m-3{margin:var(--space-6)};
+
+.p-1{padding:var(--space-1)};
+.p-2{padding:var(--space-3)};
+.p-3{padding:var(--space-6)};
+
+/***** TYPE ******/
+body {
+    background-color: var(--red_100);
+}
+
+/***** IDs ******/
 #intro {
     text-align: center;
     font-family: serif;
@@ -45,14 +120,9 @@ h3 {
 
 
 .cards {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 200px;
+    
+    width: 20%;
     height: 400px;
-    margin: 20px;
-    padding: 20px;
     border-radius: 10px;
     background-color: #F5F5F5;
     box-shadow: 0 4px 8px rgb(203, 8, 8);
