@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SURVEY</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" href="styles.css">
     <script src="truc.js" defer></script>
 </head>
@@ -12,6 +13,15 @@
 
 
 <body>
+
+<!-- ===== EN-TÊTE AVEC LE LOGO ===== -->
+<header id="header">
+    <img src="images/emlyon-logo.png" alt="emlyon business school" id="logo">
+    <div>
+        <p class="header-small">UNIVERSITY HEALTH CENTER</p>
+        <p class="header-big">Student Well-being Services</p>
+    </div>
+</header>
 
 <h1 class="title">Make time for yourself</h1>
 <h2 class="title">Book your personalized well-being consultation.</h2>
@@ -61,7 +71,7 @@
 
 
 <div id="Q3">
-    <input type="checkbox">
+    <input type="checkbox" id="chekbox1">
     <label for="chekbox1">No preference — Show me the earliest available appointment.</label>
 </div>
 
@@ -74,7 +84,12 @@
 </div>
 
 
+<!-- ===== CRÉNEAUX + RÉCAP CÔTE À CÔTE ===== -->
+<div id="booking">
+
+<div id="calendar">
 <h2>Choose your time slot</h2>
+<p class="week-title">21–25 September 2026</p>
 <div id="week">
     <div class="day">
         <div>
@@ -95,11 +110,29 @@
 </div>
 
 
+</div> <!-- fin #calendar -->
+
+
 <div id="cardR">
     <h2>Review your appointment</h2>
     <p>Check the details before you confirm.</p>
+
+    <!-- le JS remplit ces <span> grâce à leur id -->
+    <div class="review-line"><span>Specialist</span> <span id="rName">Not selected</span></div>
+    <div class="review-line"><span>Profession</span> <span id="rJob">-</span></div>
+    <div class="review-line"><span>Date</span>       <span id="rDate">Choose a date</span></div>
+    <div class="review-line"><span>Time</span>       <span id="rTime">Not yet selected</span></div>
+    <div class="review-line"><span>Duration</span>   <span id="rDuration">20 minutes</span></div>
+
+    <button id="confirm" disabled>Confirm my appointment</button>
+    <p id="confirmMsg">Select a specialist and a time to enable confirmation.</p>
 </div>
 
+</div> <!-- fin #booking -->
+
+<footer id="survey">
+    <a href="https://forms.gle/GrDdGFX4MrxmmU9L9" target="_blank" rel="noopener">See our survey</a>
+</footer>
 
 
 </body> 

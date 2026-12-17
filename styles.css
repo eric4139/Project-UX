@@ -109,20 +109,23 @@ h3 {
     margin: 10px;
 }
 
-#card { 
-    margin: 250px;  
-    display: flex; 
-    justify-content: center; 
-    align-items: center; 
-    height: 1vh; 
-    padding: 50px;
+#card {
+    margin: 40px auto;      /* avant : 250px -> trop d'espace */
+    max-width: 1100px;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;   /* toutes les cartes ont la même hauteur */
+    gap: 20px;              /* espace entre les cartes */
+    padding: 0 20px;        /* avant : height 1vh -> les cartes débordaient */
 }
 
 
 .cards {
-    
+
     width: 20%;
-    height: 400px;
+    min-height: 400px;      /* min-height : la carte grandit si le texte est long */
+    padding-bottom: 15px;
+    text-align: center;
     border-radius: 10px;
     background-color: #F5F5F5;
     box-shadow: 0 4px 8px rgb(203, 8, 8);
@@ -130,6 +133,7 @@ h3 {
         width: 100%;
         height: 190px;
         object-fit: cover;
+        object-position: top;   /* on garde le haut (la tête), on coupe seulement le bas */
         border-radius: 10px;
     }   
 }
@@ -155,7 +159,10 @@ display: flex;
 justify-content: center;
 background-color: #FFE5E5;
 font-weight: bold;
+padding: 20px;
+border-radius: 10px;
 }
+
 
 #Q4 {
     display: flex;
@@ -167,3 +174,202 @@ margin-top: 50px;
 
 input[type="checkbox"] {
 width: 55px;}
+
+/* =========================================================
+   AJOUTS : EN-TÊTE, DURÉE, CALENDRIER, RÉCAP
+   ========================================================= */
+
+/***** EN-TÊTE *****/
+#header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 40px;
+    margin-bottom: 40px;
+    background-color: var(--white);
+    border-bottom: 1px solid var(--red_500);
+}
+#logo {
+    width: 60px;
+    height: 60px;
+}
+.header-small {
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--red_800);
+}
+.header-big {
+    font-weight: 600;
+    color: #000000;
+}
+
+/***** PHOTO DE GÜNTHER : dézoomée *****/
+/* contain = on voit toute la photo, sans rien couper */
+#card4 img {
+    object-fit: contain;
+    background-color: #E8E8EA;   /* même gris que le fond de la photo */
+}
+
+/***** CARTES : état sélectionné *****/
+.cards {
+    border: 2px solid transparent;
+    transition: border-color .2s;
+}
+.cards.selected {
+    border-color: var(--red_800);
+}
+.cards.selected .btn {
+    background-color: var(--red_900);
+}
+
+/***** "No preference" et choix date/heure *****/
+#Q3, #Q4 {
+    max-width: 1060px;
+    margin-left: auto;
+    margin-right: auto;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/***** CALENDRIER + RÉCAP CÔTE À CÔTE *****/
+#booking {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 20px;
+}
+#calendar {
+    flex: 1;                       /* prend toute la place restante */
+    padding: 20px;
+    background-color: var(--white);
+    border: 1px solid var(--red_500);
+    border-radius: 12px;
+}
+.week-title {
+    font-weight: 700;
+    margin: 10px 0 15px;
+}
+
+/***** LA SEMAINE *****/
+#week {
+    display: flex;
+    gap: 10px;
+}
+.day {
+    flex: 1;                       /* 5 colonnes de même largeur */
+}
+.day-head {
+    padding: 8px;
+    margin-bottom: 10px;
+    background-color: var(--red_200);
+    border-radius: 6px;
+}
+/* on réduit les gros titres (h3/h4 font 1.8rem plus haut) */
+.day h3, .day h4 {
+    font-family: inherit;
+    text-align: left;
+    margin: 0;
+    font-size: .9rem;
+    color: var(--red_900);
+}
+.day h4 {
+    font-weight: 400;
+    font-size: .8rem;
+}
+.time h3 {
+    margin: 10px 0 5px;
+    font-size: .8rem;
+}
+
+/* 2 créneaux par ligne */
+.morningSlots, .afternoonSlots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+/***** UN CRÉNEAU *****/
+.slot {
+    padding: 6px 0;
+    font-family: inherit;
+    font-size: .8rem;
+    color: #000000;
+    background-color: var(--white);
+    border: 1px solid var(--red_500);
+    border-radius: 5px;
+    cursor: pointer;
+}
+.slot:hover {
+    border-color: var(--red_800);
+}
+.slot.unavailable {
+    color: #999;
+    text-decoration: line-through;
+    background-color: #EEEEEE;
+    border-color: #DDDDDD;
+    cursor: not-allowed;
+}
+.slot.selected {
+    color: var(--white);
+    background-color: var(--red_800);
+    border-color: var(--red_800);
+}
+
+/***** RÉCAP *****/
+#cardR {
+    width: 300px;
+    position: sticky;              /* reste visible quand on scrolle */
+    top: 20px;
+    padding: 20px;
+    background-color: var(--red_400);
+    border-radius: 12px;
+}
+#cardR h2 {
+    font-size: 1.4rem;
+    margin-bottom: 5px;
+}
+.review-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: .9rem;
+    border-bottom: 1px solid var(--red_500);
+}
+.review-line span:last-child {
+    font-weight: 700;
+}
+#confirm {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    font-family: inherit;
+    font-weight: 700;
+    color: var(--white);
+    background-color: var(--red_800);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+#confirm:disabled {
+    background-color: var(--red_500);
+    cursor: not-allowed;
+}
+#confirmMsg {
+    margin-top: 10px;
+    font-size: .8rem;
+}
+
+/*****  FOOTER (lien survey pour le jury)  ******/
+#survey{
+    text-align: center;
+    font-size: .75rem;
+    padding: var(--space-4) 0;
+    opacity: .7;
+}
+#survey a{
+    color: var(--red_900);
+}
